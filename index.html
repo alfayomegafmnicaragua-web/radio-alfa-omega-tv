@@ -3,7 +3,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radio Alfa y Omega Nicaragua TV</title>
 <style>
 body {
@@ -13,32 +13,49 @@ body {
   font-family: Arial, sans-serif;
   text-align: center;
 }
-h1 {
-  font-size: 24px;
-  color: #ffffff;
-}
-.player {
-  width: 100%;
+main {
   max-width: 1000px;
   margin: auto;
+  padding: 12px;
 }
 iframe {
   width: 100%;
-  aspect-ratio: 16/9;
-  border: none;
+  aspect-ratio: 16 / 9;
+  border: 0;
 }
 </style>
 </head>
 <body>
-<h1>Radio Alfa y Omega Nicaragua</h1>
-<p>100.5 FM — Televisión en vivo</p>
-
-<div class="player">
-<iframe
-src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2F100083520394856%2Fvideos%2F1639396567940504%2F&show_text=false&width=560"
-allow="autoplay; encrypted-media; picture-in-picture; web-share"
-allowfullscreen>
-</iframe>
-</div>
+<main>
+  <h1>Radio Alfa y Omega Nicaragua</h1>
+  <p>100.5 FM — En vivo</p>
+  <p id="estado">Cargando transmisión…</p>
+  <iframe id="reproductor" title="Transmisión de la radio"
+    allow="autoplay; encrypted-media; picture-in-picture; web-share"
+    allowfullscreen hidden></iframe>
+</main>
+<script>
+async function cargarTransmision() {
+  const estado = document.getElementById("estado");
+  const video = document.getElementById("reproductor");
+  try {
+    const respuesta = await fetch("transmision.json?t=" + Date.now());
+    if (!respuesta.ok) throw new Error("No se pudo cargar");
+    const datos = await respuesta.json();
+    const enlace = new URL(datos.facebook);
+    if (enlace.protocol !== "https:" ||
+        !["facebook.com", "www.facebook.com"].includes(enlace.hostname)) {
+      throw new Error("Enlace no válido");
+    }
+    video.src = "https://www.facebook.com/plugins/video.php?href=" +
+      encodeURIComponent(enlace.href) + "&show_text=false";
+    video.hidden = false;
+    estado.hidden = true;
+  } catch (error) {
+    estado.textContent = "No se pudo cargar la transmisión.";
+  }
+}
+cargarTransmision();
+</script>
 </body>
 </html>
