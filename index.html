@@ -3,59 +3,159 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+
 <title>Radio Alfa y Omega Nicaragua TV</title>
+
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  background: #071323;
+  padding: 15px;
+  background: #101010;
   color: white;
   font-family: Arial, sans-serif;
   text-align: center;
 }
+
 main {
+  width: 100%;
   max-width: 1000px;
   margin: auto;
-  padding: 12px;
 }
-iframe {
+
+h1 {
+  font-size: 24px;
+  margin: 15px 0 8px;
+  color: white;
+}
+
+.subtitulo {
+  color: #ddd;
+  margin-bottom: 20px;
+}
+
+.player {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
+  background: #000;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.player iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   border: 0;
+}
+
+#estado {
+  padding: 20px 10px;
+  color: #ddd;
+  font-size: 15px;
 }
 </style>
 </head>
+
 <body>
+
 <main>
+
   <h1>Radio Alfa y Omega Nicaragua</h1>
-  <p>100.5 FM — En vivo</p>
-  <p id="estado">Cargando transmisión…</p>
-  <iframe id="reproductor" title="Transmisión de la radio"
-    allow="autoplay; encrypted-media; picture-in-picture; web-share"
-    allowfullscreen hidden></iframe>
+
+  <p class="subtitulo">100.5 FM — Televisión en vivo</p>
+
+  <div class="player">
+    <iframe
+      id="reproductor"
+      title="Radio Alfa y Omega Nicaragua TV"
+      allow="autoplay; encrypted-media; picture-in-picture; web-share"
+      allowfullscreen
+      hidden>
+    </iframe>
+  </div>
+
+  <p id="estado">Conectando con la transmisión...</p>
+
 </main>
+
 <script>
+const SERVIDOR =
+"https://flat-forest-60e9radio-alfa-control.alfayomegafmnicaragua.workers.dev";
+
+let ultimoEnlace = "";
+
 async function cargarTransmision() {
+
   const estado = document.getElementById("estado");
   const video = document.getElementById("reproductor");
+
   try {
-    const respuesta = await fetch("transmision.json?t=" + Date.now());
-    if (!respuesta.ok) throw new Error("No se pudo cargar");
-    const datos = await respuesta.json();
-    const enlace = new URL(datos.facebook);
-    if (enlace.protocol !== "https:" ||
-        !["facebook.com", "www.facebook.com"].includes(enlace.hostname)) {
-      throw new Error("Enlace no válido");
+
+    const respuesta = await fetch(
+      SERVIDOR + "/transmision.json?t=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if (!respuesta.ok) {
+      throw new Error("No se pudo consultar el panel");
     }
-    video.src = "https://www.facebook.com/plugins/video.php?href=" +
-      encodeURIComponent(enlace.href) + "&show_text=false";
+
+    const datos = await respuesta.json();
+    const enlace = (datos.facebook || "").trim();
+
+    if (!enlace) {
+      video.hidden = true;
+      estado.hidden = false;
+      estado.textContent = "No hay transmisión disponible.";
+      return;
+    }
+
+    if (enlace === ultimoEnlace) {
+      return;
+    }
+
+    const direccion = new URL(enlace);
+
+    if (
+      direccion.protocol !== "https:" ||
+      !["facebook.com", "www.facebook.com", "fb.watch"]
+        .includes(direccion.hostname)
+    ) {
+      throw new Error("Enlace de transmisión no válido");
+    }
+
+    const reproductorFacebook =
+      "https://www.facebook.com/plugins/video.php?href=" +
+      encodeURIComponent(direccion.href) +
+      "&show_text=false&autoplay=false";
+
+    video.src = reproductorFacebook;
     video.hidden = false;
     estado.hidden = true;
+
+    ultimoEnlace = enlace;
+
   } catch (error) {
-    estado.textContent = "No se pudo cargar la transmisión.";
+
+    estado.hidden = false;
+    estado.textContent =
+      "No se pudo conectar con la transmisión. Intenta nuevamente.";
+
   }
 }
+
 cargarTransmision();
+
+setInterval(cargarTransmision, 15000);
 </script>
+
 </body>
 </html>
