@@ -11,7 +11,6 @@
 <style>
 :root {
   --fondo: #091329;
-  --panel: #172342;
   --dorado: #ffc94a;
   --rojo: #c91520;
   --blanco: #ffffff;
@@ -64,7 +63,7 @@ main {
 /* TITULO */
 
 h1 {
-  margin: 25px 0 30px;
+  margin: 25px 0 18px;
   font-size: clamp(24px, 4vw, 36px);
   font-weight: 800;
   line-height: 1.2;
@@ -72,31 +71,22 @@ h1 {
 
 /* INDICADOR EN VIVO FUERA DEL VIDEO */
 
-.encabezado-transmision {
+.estado-transmision {
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: center;
-  margin: 0 0 12px 5px;
-}
-
-.etiqueta-vivo {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 15px;
-  background: var(--rojo);
-  color: white;
-  border-radius: 30px;
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  box-shadow: 0 3px 10px rgba(0,0,0,.25);
+  gap: 9px;
+  margin: 0 auto 22px;
+  color: var(--dorado);
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
 }
 
 .punto-vivo {
-  width: 9px;
-  height: 9px;
-  background: white;
+  width: 10px;
+  height: 10px;
+  background: #e21b28;
   border-radius: 50%;
   animation: parpadeo 1.2s infinite;
 }
@@ -139,7 +129,7 @@ h1 {
   pointer-events: none;
 }
 
-/* BOTON PANTALLA COMPLETA */
+/* PANTALLA COMPLETA */
 
 .boton-pantalla {
   display: block;
@@ -161,16 +151,6 @@ h1 {
   transform: translateY(-2px);
 }
 
-/* PIE DE PAGINA */
-
-footer {
-  padding: 45px 10px 20px;
-  color: #b9c4dc;
-  font-size: 20px;
-}
-
-/* PANTALLA COMPLETA */
-
 .player:fullscreen {
   width: 100%;
   height: 100%;
@@ -183,6 +163,14 @@ footer {
 .player:fullscreen iframe {
   width: 100%;
   height: 100%;
+}
+
+/* PIE DE PAGINA */
+
+footer {
+  padding: 45px 10px 20px;
+  color: #b9c4dc;
+  font-size: 20px;
 }
 
 /* MOVILES */
@@ -201,17 +189,13 @@ footer {
   }
 
   h1 {
-    margin: 23px 0 27px;
+    margin: 23px 0 16px;
     font-size: 27px;
   }
 
-  .encabezado-transmision {
-    margin-bottom: 10px;
-  }
-
-  .etiqueta-vivo {
-    font-size: 12px;
-    padding: 7px 12px;
+  .estado-transmision {
+    font-size: 13px;
+    margin-bottom: 17px;
   }
 
   .player {
@@ -249,16 +233,14 @@ footer {
 
   <h1>Radio Alfa y Omega Nicaragua TV</h1>
 
-  <!-- INDICADOR EN VIVO FUERA DEL REPRODUCTOR -->
+  <!-- ESTADO DE TRANSMISION FUERA DEL VIDEO -->
 
-  <div class="encabezado-transmision">
-    <div class="etiqueta-vivo">
-      <span class="punto-vivo"></span>
-      EN VIVO
-    </div>
+  <div class="estado-transmision">
+    <span class="punto-vivo"></span>
+    TRANSMISIÓN EN VIVO
   </div>
 
-  <!-- FACEBOOK LIVE -->
+  <!-- FACEBOOK LIVE SIN ETIQUETAS -->
 
   <section class="player" id="contenedorPlayer">
 
