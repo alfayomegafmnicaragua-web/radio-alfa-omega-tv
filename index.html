@@ -1,21 +1,96 @@
-<div class="estado-transmision">
-  <span class="punto-vivo"></span>
-  EN VIVO
-</div>.estado-transmision {
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#091329">
+<meta name="description" content="Radio Alfa y Omega Nicaragua TV. Transmisión en vivo desde Nicaragua. 100.5 FM.">
+
+<title>Radio Alfa y Omega Nicaragua TV</title>
+
+<style>
+
+:root {
+  --fondo: #091329;
+  --dorado: #ffc94a;
+  --rojo: #c91520;
+  --blanco: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px;
+  min-height: 100vh;
+  background: var(--fondo);
+  color: var(--blanco);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+main {
+  width: 100%;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* PORTADA */
+
+.portada {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background:
+    linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.08)),
+    url("./fondo-radio.webp") center center / cover no-repeat;
+  border: 2px solid rgba(255,255,255,.8);
+  border-radius: 27px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 35px rgba(0,0,0,.4);
+}
+
+.logo-radio {
+  width: 75%;
+  max-height: 95%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 12px rgba(0,0,0,.4));
+}
+
+/* TITULO */
+
+h1 {
+  margin: 25px 0 20px;
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* INDICADOR EN VIVO */
+
+.estado-transmision {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   margin: 0 auto 18px;
-  background: #c91520;
+  background: var(--rojo);
   color: white;
-  padding: 9px 19px;
+  padding: 10px 20px;
   width: fit-content;
   border-radius: 30px;
   font-size: 14px;
   font-weight: bold;
   letter-spacing: 1px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.3);
 }
+
+/* LUZ INTERMITENTE */
 
 .punto-vivo {
   width: 10px;
@@ -27,6 +102,319 @@
 }
 
 @keyframes parpadeo {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.15; }
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 10px white;
+  }
+
+  50% {
+    opacity: 0.15;
+    box-shadow: 0 0 2px white;
+  }
 }
+
+/* REPRODUCTOR */
+
+.player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  overflow: hidden;
+  border: 4px solid var(--dorado);
+  border-radius: 29px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+.player iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.mensaje-player {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #d8dfed;
+  font-size: 19px;
+  pointer-events: none;
+}
+
+/* BOTON PANTALLA COMPLETA */
+
+.boton-pantalla {
+  display: block;
+  width: 100%;
+  margin: 30px 0;
+  padding: 23px 15px;
+  border: none;
+  border-radius: 23px;
+  background: var(--rojo);
+  color: white;
+  font-size: 23px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.boton-pantalla:hover {
+  background: #e21b28;
+  transform: translateY(-2px);
+}
+
+/* PANTALLA COMPLETA */
+
+.player:fullscreen {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+}
+
+.player:fullscreen iframe {
+  width: 100%;
+  height: 100%;
+}
+
+/* PIE DE PAGINA */
+
+footer {
+  padding: 45px 10px 20px;
+  color: #b9c4dc;
+  font-size: 20px;
+}
+
+/* MOVILES */
+
+@media (max-width: 600px) {
+
+  body {
+    padding: 15px;
+  }
+
+  .portada {
+    border-radius: 24px;
+  }
+
+  .logo-radio {
+    width: 82%;
+  }
+
+  h1 {
+    margin: 23px 0 18px;
+    font-size: 27px;
+  }
+
+  .estado-transmision {
+    font-size: 13px;
+    padding: 9px 17px;
+    margin-bottom: 15px;
+  }
+
+  .player {
+    border-radius: 23px;
+  }
+
+  .mensaje-player {
+    font-size: 15px;
+  }
+
+  .boton-pantalla {
+    font-size: 20px;
+    padding: 22px 10px;
+  }
+
+  footer {
+    font-size: 17px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+  <!-- PORTADA Y LOGOTIPO -->
+
+  <section class="portada">
+
+    <img
+      src="./logo-radio.webp"
+      alt="Radio Alfa y Omega Nicaragua 100.5 FM"
+      class="logo-radio">
+
+  </section>
+
+  <!-- TITULO -->
+
+  <h1>Radio Alfa y Omega Nicaragua TV</h1>
+
+  <!-- BOTON EN VIVO FUERA DEL VIDEO -->
+
+  <div class="estado-transmision">
+
+    <span class="punto-vivo"></span>
+
+    EN VIVO
+
+  </div>
+
+  <!-- TRANSMISION DE FACEBOOK -->
+
+  <section class="player" id="contenedorPlayer">
+
+    <iframe
+      id="reproductor"
+      title="Radio Alfa y Omega Nicaragua TV"
+      allow="autoplay; encrypted-media; picture-in-picture; web-share"
+      allowfullscreen
+      hidden>
+    </iframe>
+
+    <div class="mensaje-player" id="estado">
+      Conectando con la transmisión...
+    </div>
+
+  </section>
+
+  <!-- BOTON PANTALLA COMPLETA -->
+
+  <button
+    class="boton-pantalla"
+    onclick="pantallaCompleta()">
+
+    Ver en pantalla completa
+
+  </button>
+
+  <!-- PIE DE PAGINA -->
+
+  <footer>
+    Bienvenidos, que Dios les bendiga
+  </footer>
+
+</main>
+
+<script>
+
+/* SERVIDOR DE CONTROL */
+
+const SERVIDOR =
+"https://flat-forest-60e9radio-alfa-control.alfayomegafmnicaragua.workers.dev";
+
+let ultimoEnlace = "";
+
+/* CARGAR TRANSMISION */
+
+async function cargarTransmision() {
+
+  const estado = document.getElementById("estado");
+  const video = document.getElementById("reproductor");
+
+  try {
+
+    const respuesta = await fetch(
+      SERVIDOR + "/transmision.json?t=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if (!respuesta.ok) {
+      throw new Error("No se pudo consultar el panel");
+    }
+
+    const datos = await respuesta.json();
+
+    const enlace = (datos.facebook || "").trim();
+
+    if (!enlace) {
+
+      video.hidden = true;
+      video.src = "";
+
+      estado.hidden = false;
+      estado.textContent = "No hay transmisión disponible.";
+
+      ultimoEnlace = "";
+
+      return;
+    }
+
+    if (enlace === ultimoEnlace) {
+      return;
+    }
+
+    const direccion = new URL(enlace);
+
+    if (
+      direccion.protocol !== "https:" ||
+      !["facebook.com", "www.facebook.com", "fb.watch"]
+        .includes(direccion.hostname)
+    ) {
+
+      throw new Error("Enlace de transmisión no válido");
+
+    }
+
+    const reproductorFacebook =
+      "https://www.facebook.com/plugins/video.php?href=" +
+      encodeURIComponent(direccion.href) +
+      "&show_text=false&autoplay=false";
+
+    video.src = reproductorFacebook;
+
+    video.hidden = false;
+
+    estado.hidden = true;
+
+    ultimoEnlace = enlace;
+
+  } catch (error) {
+
+    estado.hidden = false;
+
+    estado.textContent =
+      "No se pudo conectar con la transmisión. Intenta nuevamente.";
+
+  }
+
+}
+
+/* PANTALLA COMPLETA */
+
+function pantallaCompleta() {
+
+  const player = document.getElementById("contenedorPlayer");
+
+  if (player.requestFullscreen) {
+
+    player.requestFullscreen();
+
+  } else if (player.webkitRequestFullscreen) {
+
+    player.webkitRequestFullscreen();
+
+  }
+
+}
+
+/* INICIO Y ACTUALIZACION AUTOMATICA */
+
+cargarTransmision();
+
+setInterval(cargarTransmision, 15000);
+
+</script>
+
+</body>
+</html>
