@@ -5,25 +5,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#091329">
-<meta name="description" content="Radio Alfa y Omega Nicaragua TV. Transmisión en vivo desde Nicaragua. 100.5 FM.">
+<meta name="description" content="Radio Alfa y Omega Nicaragua TV. Transmisión en vivo desde Nicaragua.">
 <title>Radio Alfa y Omega Nicaragua TV</title>
 
 <style>
 :root {
   --fondo: #091329;
-  --panel: #172342;
   --dorado: #ffc94a;
   --rojo: #c91520;
   --blanco: #ffffff;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
-  padding: 32px;
+  padding: 20px;
   min-height: 100vh;
   background: var(--fondo);
   color: var(--blanco);
@@ -37,34 +36,10 @@ main {
   margin: auto;
 }
 
-/* PORTADA */
-
-.portada {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background:
-    linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.08)),
-    url("./fondo-radio.webp") center center / cover no-repeat;
-  border: 2px solid rgba(255,255,255,.8);
-  border-radius: 27px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 12px 35px rgba(0,0,0,.4);
-}
-
-.logo-radio {
-  width: 75%;
-  max-height: 95%;
-  object-fit: contain;
-  filter: drop-shadow(0 5px 12px rgba(0,0,0,.4));
-}
-
 /* TITULO */
 
 h1 {
-  margin: 25px 0 30px;
+  margin: 12px 0 25px;
   font-size: clamp(24px, 4vw, 36px);
   font-weight: 800;
   line-height: 1.2;
@@ -90,7 +65,6 @@ h1 {
   font-size: 14px;
   font-weight: 800;
   letter-spacing: 1px;
-  box-shadow: 0 3px 10px rgba(0,0,0,.25);
 }
 
 .punto-vivo {
@@ -115,7 +89,7 @@ h1 {
   background: #000;
   overflow: hidden;
   border: 4px solid var(--dorado);
-  border-radius: 29px;
+  border-radius: 25px;
   box-shadow: 0 10px 30px rgba(0,0,0,.35);
 }
 
@@ -140,8 +114,7 @@ h1 {
   text-align: center;
 }
 
-.mensaje-player[hidden],
-.player iframe[hidden] {
+.mensaje-player[hidden] {
   display: none !important;
 }
 
@@ -150,29 +123,23 @@ h1 {
 .boton-pantalla {
   display: block;
   width: 100%;
-  margin: 30px 0;
-  padding: 23px 15px;
+  margin: 25px 0;
+  padding: 21px 15px;
   border: none;
-  border-radius: 23px;
+  border-radius: 20px;
   background: var(--rojo);
   color: white;
-  font-size: 23px;
+  font-size: 21px;
   font-weight: bold;
   cursor: pointer;
-  transition: background .2s, transform .2s;
 }
 
-.boton-pantalla:hover {
-  background: #e21b28;
-  transform: translateY(-2px);
-}
-
-/* PIE DE PAGINA */
+/* PIE */
 
 footer {
-  padding: 45px 10px 20px;
+  padding: 25px 10px 15px;
   color: #b9c4dc;
-  font-size: 20px;
+  font-size: 18px;
 }
 
 /* PANTALLA COMPLETA NATIVA */
@@ -193,7 +160,6 @@ footer {
   border-radius: 0;
   background: #000;
   overflow: hidden;
-  box-shadow: none;
   z-index: 999999;
 }
 
@@ -203,10 +169,9 @@ footer {
   inset: 0;
   width: 100%;
   height: 100%;
-  border: 0;
 }
 
-/* PANTALLA COMPLETA ALTERNATIVA */
+/* PANTALLA ALTERNATIVA */
 
 .player.modo-pantalla {
   position: fixed;
@@ -223,7 +188,6 @@ footer {
   border-radius: 0;
   background: #000;
   overflow: hidden;
-  box-shadow: none;
   z-index: 999999;
 }
 
@@ -237,68 +201,31 @@ footer {
 /* MOVILES */
 
 @media (max-width: 600px) {
-  body {
-    padding: 15px;
-  }
-
-  .portada {
-    border-radius: 24px;
-  }
-
-  .logo-radio {
-    width: 82%;
-  }
+  body { padding: 12px; }
 
   h1 {
-    margin: 23px 0 27px;
-    font-size: 27px;
+    margin: 12px 0 22px;
+    font-size: 25px;
   }
 
-  .encabezado-transmision {
-    margin-bottom: 10px;
-  }
+  .player { border-radius: 20px; }
 
-  .etiqueta-vivo {
-    font-size: 12px;
-    padding: 7px 12px;
-  }
-
-  .player {
-    border-radius: 23px;
-  }
-
-  .mensaje-player {
-    font-size: 15px;
-  }
+  .mensaje-player { font-size: 15px; }
 
   .boton-pantalla {
-    font-size: 20px;
-    padding: 22px 10px;
+    font-size: 19px;
+    padding: 20px 10px;
   }
 
-  footer {
-    font-size: 17px;
-  }
+  footer { font-size: 16px; }
 }
 </style>
 </head>
 
 <body>
-
 <main>
 
-  <!-- PORTADA -->
-
-  <section class="portada">
-    <img
-      src="./logo-radio.webp"
-      alt="Radio Alfa y Omega Nicaragua 100.5 FM"
-      class="logo-radio">
-  </section>
-
   <h1>Radio Alfa y Omega Nicaragua TV</h1>
-
-  <!-- INDICADOR EN VIVO -->
 
   <div class="encabezado-transmision">
     <div class="etiqueta-vivo">
@@ -306,8 +233,6 @@ footer {
       EN VIVO
     </div>
   </div>
-
-  <!-- REPRODUCTOR FACEBOOK -->
 
   <section class="player" id="contenedorPlayer">
 
@@ -325,8 +250,6 @@ footer {
 
   </section>
 
-  <!-- BOTON PANTALLA COMPLETA -->
-
   <button
     class="boton-pantalla"
     id="botonPantalla"
@@ -341,11 +264,6 @@ footer {
 </main>
 
 <script>
-
-/* ==================================
-   SERVIDOR DEL PANEL DE CONTROL
-================================== */
-
 const SERVIDOR =
 "https://flat-forest-60e9radio-alfa-control.alfayomegafmnicaragua.workers.dev";
 
@@ -358,10 +276,6 @@ let ultimoEnlace = "";
 let consultaEnCurso = false;
 let temporizadorConexion = null;
 
-/* ==================================
-   MENSAJES DEL REPRODUCTOR
-================================== */
-
 function mostrarMensaje(mensaje) {
   estado.textContent = mensaje;
   estado.hidden = false;
@@ -371,16 +285,9 @@ function ocultarMensaje() {
   estado.hidden = true;
 }
 
-/* ==================================
-   VALIDAR ENLACES DE FACEBOOK
-================================== */
-
 function validarEnlaceFacebook(enlace) {
-
   try {
-
     const direccion = new URL(enlace);
-
     const dominio = direccion.hostname.toLowerCase();
 
     const esFacebook =
@@ -391,66 +298,46 @@ function validarEnlaceFacebook(enlace) {
     return direccion.protocol === "https:" && esFacebook
       ? direccion.href
       : null;
-
   } catch (error) {
-
     return null;
-
   }
 }
 
-/* ==================================
-   CARGAR TRANSMISION DESDE EL PANEL
-================================== */
-
 async function cargarTransmision() {
-
   if (consultaEnCurso) return;
 
   consultaEnCurso = true;
 
   try {
-
     const respuesta = await fetch(
       SERVIDOR + "/transmision.json?t=" + Date.now(),
       {
         method: "GET",
         cache: "no-store",
-        headers: {
-          "Accept": "application/json"
-        }
+        headers: { "Accept": "application/json" }
       }
     );
 
     if (!respuesta.ok) {
-      throw new Error("El servidor respondió: " + respuesta.status);
+      throw new Error("Error del servidor: " + respuesta.status);
     }
 
     const datos = await respuesta.json();
 
     if (!datos || typeof datos.facebook !== "string") {
-      throw new Error("La respuesta del panel no contiene el campo facebook.");
+      throw new Error("No se encontró el enlace de Facebook.");
     }
 
     const enlace = datos.facebook.trim();
 
-    /* EL PANEL NO TIENE TRANSMISION */
-
     if (!enlace) {
-
-      if (ultimoEnlace !== "") {
-        video.removeAttribute("src");
-        video.hidden = true;
-      }
-
+      video.removeAttribute("src");
+      video.hidden = true;
       ultimoEnlace = "";
-
+      clearTimeout(temporizadorConexion);
       mostrarMensaje("No hay transmisión disponible.");
-
       return;
     }
-
-    /* VALIDAR ENLACE */
 
     const enlaceValido = validarEnlaceFacebook(enlace);
 
@@ -458,17 +345,12 @@ async function cargarTransmision() {
       throw new Error("El enlace recibido no es válido.");
     }
 
-    /* NO RECARGAR SI EL ENLACE NO CAMBIO */
-
-    if (enlaceValido === ultimoEnlace) {
-      return;
-    }
-
-    /* PREPARAR REPRODUCTOR FACEBOOK */
+    if (enlaceValido === ultimoEnlace) return;
 
     mostrarMensaje("Cargando transmisión...");
-
     video.hidden = false;
+
+    clearTimeout(temporizadorConexion);
 
     const reproductorFacebook =
       "https://www.facebook.com/plugins/video.php?href=" +
@@ -476,23 +358,15 @@ async function cargarTransmision() {
       "&show_text=false&autoplay=false";
 
     ultimoEnlace = enlaceValido;
-
     video.src = reproductorFacebook;
 
-    /* CONTROL DE CARGA DEL IFRAME */
-
-    clearTimeout(temporizadorConexion);
-
     temporizadorConexion = setTimeout(function() {
-
       if (!estado.hidden) {
-        mostrarMensaje("La transmisión está tardando en cargar. Puedes intentar actualizar la página.");
+        mostrarMensaje("La transmisión está tardando en cargar. Intente actualizar la página.");
       }
-
     }, 20000);
 
   } catch (error) {
-
     console.error("Error de transmisión:", error);
 
     if (!ultimoEnlace) {
@@ -502,160 +376,90 @@ async function cargarTransmision() {
     }
 
   } finally {
-
     consultaEnCurso = false;
-
   }
 }
 
-/* ==================================
-   CUANDO FACEBOOK TERMINA DE CARGAR
-================================== */
-
 video.addEventListener("load", function() {
-
   clearTimeout(temporizadorConexion);
-
   ocultarMensaje();
-
 });
 
-/* ==================================
-   PANTALLA COMPLETA
-================================== */
+/* PANTALLA COMPLETA */
 
 async function pantallaCompleta() {
-
   try {
-
-    /* SALIR SI YA ESTA EN PANTALLA COMPLETA */
-
-    if (
+    const activa =
       document.fullscreenElement ||
       document.webkitFullscreenElement ||
-      player.classList.contains("modo-pantalla")
-    ) {
+      player.classList.contains("modo-pantalla");
 
+    if (activa) {
       await salirPantallaCompleta();
-
       return;
     }
 
-    /* PANTALLA COMPLETA NATIVA */
-
     if (player.requestFullscreen) {
-
       try {
-
         await player.requestFullscreen({
           navigationUI: "hide"
         });
-
       } catch (error) {
-
         await player.requestFullscreen();
-
       }
-
     } else if (player.webkitRequestFullscreen) {
-
       player.webkitRequestFullscreen();
-
     } else {
-
-      /* MODO ALTERNATIVO PARA NAVEGADORES SIN API */
-
       player.classList.add("modo-pantalla");
-
       document.body.style.overflow = "hidden";
-
-      botonPantalla.textContent = "Salir de pantalla completa";
-
     }
 
-    /* ORIENTACION HORIZONTAL EN MOVILES COMPATIBLES */
+    actualizarBotonPantalla();
 
     if (
       window.matchMedia("(max-width: 900px)").matches &&
       screen.orientation &&
       screen.orientation.lock
     ) {
-
       try {
         await screen.orientation.lock("landscape");
       } catch (error) {
         console.log("Orientación horizontal no disponible.");
       }
-
     }
 
   } catch (error) {
-
     console.error("Error de pantalla completa:", error);
-
-    /* INTENTAR MODO ALTERNATIVO */
-
     player.classList.add("modo-pantalla");
-
     document.body.style.overflow = "hidden";
-
-    botonPantalla.textContent = "Salir de pantalla completa";
-
+    actualizarBotonPantalla();
   }
-
 }
 
-/* ==================================
-   SALIR DE PANTALLA COMPLETA
-================================== */
-
 async function salirPantallaCompleta() {
-
   try {
-
     if (document.fullscreenElement) {
-
       await document.exitFullscreen();
-
     } else if (document.webkitFullscreenElement) {
-
       document.webkitExitFullscreen();
-
     }
-
   } catch (error) {
-
     console.log("No se pudo salir del modo nativo.");
-
   }
 
   player.classList.remove("modo-pantalla");
-
   document.body.style.overflow = "";
 
-  botonPantalla.textContent = "Ver en pantalla completa";
-
-  if (
-    screen.orientation &&
-    screen.orientation.unlock
-  ) {
-
+  if (screen.orientation && screen.orientation.unlock) {
     try {
       screen.orientation.unlock();
-    } catch (error) {
-      console.log("Orientación no disponible.");
-    }
-
+    } catch (error) {}
   }
 
+  actualizarBotonPantalla();
 }
 
-/* ==================================
-   ACTUALIZAR BOTON AL CAMBIAR MODO
-================================== */
-
 function actualizarBotonPantalla() {
-
   const activa =
     document.fullscreenElement ||
     document.webkitFullscreenElement ||
@@ -664,44 +468,28 @@ function actualizarBotonPantalla() {
   botonPantalla.textContent = activa
     ? "Salir de pantalla completa"
     : "Ver en pantalla completa";
-
 }
 
 document.addEventListener("fullscreenchange", actualizarBotonPantalla);
 document.addEventListener("webkitfullscreenchange", actualizarBotonPantalla);
 
-/* BOTON */
-
 botonPantalla.addEventListener("click", pantallaCompleta);
 
-/* SALIR DEL MODO ALTERNATIVO CON ESCAPE */
-
 document.addEventListener("keydown", function(event) {
-
   if (
     event.key === "Escape" &&
     player.classList.contains("modo-pantalla")
   ) {
-
     player.classList.remove("modo-pantalla");
-
     document.body.style.overflow = "";
-
-    botonPantalla.textContent = "Ver en pantalla completa";
-
+    actualizarBotonPantalla();
   }
-
 });
 
-/* ==================================
-   INICIO Y ACTUALIZACION AUTOMATICA
-================================== */
+/* INICIO Y ACTUALIZACION */
 
 cargarTransmision();
-
 setInterval(cargarTransmision, 15000);
-
 </script>
-
 </body>
 </html>
