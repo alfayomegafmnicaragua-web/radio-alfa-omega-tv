@@ -137,6 +137,12 @@ h1 {
   color: #d8dfed;
   font-size: 19px;
   pointer-events: none;
+  text-align: center;
+}
+
+.mensaje-player[hidden],
+.player iframe[hidden] {
+  display: none !important;
 }
 
 /* BOTON PANTALLA COMPLETA */
@@ -169,7 +175,7 @@ footer {
   font-size: 20px;
 }
 
-/* PANTALLA COMPLETA: COMPUTADORA Y MOVILES */
+/* PANTALLA COMPLETA NATIVA */
 
 .player:fullscreen,
 .player:-webkit-full-screen {
@@ -198,6 +204,34 @@ footer {
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+/* PANTALLA COMPLETA ALTERNATIVA */
+
+.player.modo-pantalla {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+  overflow: hidden;
+  box-shadow: none;
+  z-index: 999999;
+}
+
+.player.modo-pantalla iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 /* MOVILES */
@@ -253,7 +287,7 @@ footer {
 
 <main>
 
-  <!-- PORTADA Y LOGOTIPO -->
+  <!-- PORTADA -->
 
   <section class="portada">
     <img
@@ -273,7 +307,7 @@ footer {
     </div>
   </div>
 
-  <!-- FACEBOOK LIVE -->
+  <!-- REPRODUCTOR FACEBOOK -->
 
   <section class="player" id="contenedorPlayer">
 
@@ -291,11 +325,12 @@ footer {
 
   </section>
 
-  <!-- PANTALLA COMPLETA -->
+  <!-- BOTON PANTALLA COMPLETA -->
 
   <button
     class="boton-pantalla"
-    onclick="pantallaCompleta()">
+    id="botonPantalla"
+    type="button">
     Ver en pantalla completa
   </button>
 
@@ -307,98 +342,219 @@ footer {
 
 <script>
 
-/* SERVIDOR DE CONTROL */
+/* ==================================
+   SERVIDOR DEL PANEL DE CONTROL
+================================== */
 
 const SERVIDOR =
 "https://flat-forest-60e9radio-alfa-control.alfayomegafmnicaragua.workers.dev";
 
-let ultimoEnlace = "";
+const video = document.getElementById("reproductor");
+const estado = document.getElementById("estado");
+const player = document.getElementById("contenedorPlayer");
+const botonPantalla = document.getElementById("botonPantalla");
 
-/* CARGAR TRANSMISION */
+let ultimoEnlace = "";
+let consultaEnCurso = false;
+let temporizadorConexion = null;
+
+/* ==================================
+   MENSAJES DEL REPRODUCTOR
+================================== */
+
+function mostrarMensaje(mensaje) {
+  estado.textContent = mensaje;
+  estado.hidden = false;
+}
+
+function ocultarMensaje() {
+  estado.hidden = true;
+}
+
+/* ==================================
+   VALIDAR ENLACES DE FACEBOOK
+================================== */
+
+function validarEnlaceFacebook(enlace) {
+
+  try {
+
+    const direccion = new URL(enlace);
+
+    const dominio = direccion.hostname.toLowerCase();
+
+    const esFacebook =
+      dominio === "facebook.com" ||
+      dominio.endsWith(".facebook.com") ||
+      dominio === "fb.watch";
+
+    return direccion.protocol === "https:" && esFacebook
+      ? direccion.href
+      : null;
+
+  } catch (error) {
+
+    return null;
+
+  }
+}
+
+/* ==================================
+   CARGAR TRANSMISION DESDE EL PANEL
+================================== */
 
 async function cargarTransmision() {
 
-  const estado = document.getElementById("estado");
-  const video = document.getElementById("reproductor");
+  if (consultaEnCurso) return;
+
+  consultaEnCurso = true;
 
   try {
 
     const respuesta = await fetch(
       SERVIDOR + "/transmision.json?t=" + Date.now(),
-      { cache: "no-store" }
+      {
+        method: "GET",
+        cache: "no-store",
+        headers: {
+          "Accept": "application/json"
+        }
+      }
     );
 
     if (!respuesta.ok) {
-      throw new Error("No se pudo consultar el panel");
+      throw new Error("El servidor respondió: " + respuesta.status);
     }
 
     const datos = await respuesta.json();
-    const enlace = (datos.facebook || "").trim();
+
+    if (!datos || typeof datos.facebook !== "string") {
+      throw new Error("La respuesta del panel no contiene el campo facebook.");
+    }
+
+    const enlace = datos.facebook.trim();
+
+    /* EL PANEL NO TIENE TRANSMISION */
 
     if (!enlace) {
 
-      video.hidden = true;
-      video.src = "";
-
-      estado.hidden = false;
-      estado.textContent = "No hay transmisión disponible.";
+      if (ultimoEnlace !== "") {
+        video.removeAttribute("src");
+        video.hidden = true;
+      }
 
       ultimoEnlace = "";
+
+      mostrarMensaje("No hay transmisión disponible.");
+
       return;
     }
 
-    if (enlace === ultimoEnlace) {
+    /* VALIDAR ENLACE */
+
+    const enlaceValido = validarEnlaceFacebook(enlace);
+
+    if (!enlaceValido) {
+      throw new Error("El enlace recibido no es válido.");
+    }
+
+    /* NO RECARGAR SI EL ENLACE NO CAMBIO */
+
+    if (enlaceValido === ultimoEnlace) {
       return;
     }
 
-    const direccion = new URL(enlace);
+    /* PREPARAR REPRODUCTOR FACEBOOK */
 
-    if (
-      direccion.protocol !== "https:" ||
-      !["facebook.com", "www.facebook.com", "fb.watch"]
-        .includes(direccion.hostname)
-    ) {
-      throw new Error("Enlace de transmisión no válido");
-    }
+    mostrarMensaje("Cargando transmisión...");
+
+    video.hidden = false;
 
     const reproductorFacebook =
       "https://www.facebook.com/plugins/video.php?href=" +
-      encodeURIComponent(direccion.href) +
+      encodeURIComponent(enlaceValido) +
       "&show_text=false&autoplay=false";
 
+    ultimoEnlace = enlaceValido;
+
     video.src = reproductorFacebook;
-    video.hidden = false;
 
-    estado.hidden = true;
+    /* CONTROL DE CARGA DEL IFRAME */
 
-    ultimoEnlace = enlace;
+    clearTimeout(temporizadorConexion);
+
+    temporizadorConexion = setTimeout(function() {
+
+      if (!estado.hidden) {
+        mostrarMensaje("La transmisión está tardando en cargar. Puedes intentar actualizar la página.");
+      }
+
+    }, 20000);
 
   } catch (error) {
 
-    estado.hidden = false;
+    console.error("Error de transmisión:", error);
 
-    estado.textContent =
-      "No se pudo conectar con la transmisión. Intenta nuevamente.";
+    if (!ultimoEnlace) {
+      mostrarMensaje("No se pudo consultar la transmisión. Reintentando...");
+    } else {
+      mostrarMensaje("No se pudo actualizar la transmisión. Conservando el último enlace.");
+    }
+
+  } finally {
+
+    consultaEnCurso = false;
 
   }
 }
 
-/* PANTALLA COMPLETA */
+/* ==================================
+   CUANDO FACEBOOK TERMINA DE CARGAR
+================================== */
+
+video.addEventListener("load", function() {
+
+  clearTimeout(temporizadorConexion);
+
+  ocultarMensaje();
+
+});
+
+/* ==================================
+   PANTALLA COMPLETA
+================================== */
 
 async function pantallaCompleta() {
 
-  const player = document.getElementById("contenedorPlayer");
-
   try {
+
+    /* SALIR SI YA ESTA EN PANTALLA COMPLETA */
+
+    if (
+      document.fullscreenElement ||
+      document.webkitFullscreenElement ||
+      player.classList.contains("modo-pantalla")
+    ) {
+
+      await salirPantallaCompleta();
+
+      return;
+    }
+
+    /* PANTALLA COMPLETA NATIVA */
 
     if (player.requestFullscreen) {
 
       try {
+
         await player.requestFullscreen({
           navigationUI: "hide"
         });
+
       } catch (error) {
+
         await player.requestFullscreen();
+
       }
 
     } else if (player.webkitRequestFullscreen) {
@@ -407,61 +563,139 @@ async function pantallaCompleta() {
 
     } else {
 
-      alert("Tu navegador no permite esta función de pantalla completa.");
+      /* MODO ALTERNATIVO PARA NAVEGADORES SIN API */
 
-      return;
+      player.classList.add("modo-pantalla");
+
+      document.body.style.overflow = "hidden";
+
+      botonPantalla.textContent = "Salir de pantalla completa";
+
     }
 
-    /* INTENTAR ORIENTACION HORIZONTAL EN MOVILES COMPATIBLES */
+    /* ORIENTACION HORIZONTAL EN MOVILES COMPATIBLES */
 
     if (
       window.matchMedia("(max-width: 900px)").matches &&
       screen.orientation &&
       screen.orientation.lock
     ) {
+
       try {
         await screen.orientation.lock("landscape");
       } catch (error) {
-        console.log("La orientación automática no está disponible.");
+        console.log("Orientación horizontal no disponible.");
       }
+
     }
 
   } catch (error) {
 
-    console.log("No se pudo activar pantalla completa:", error);
+    console.error("Error de pantalla completa:", error);
+
+    /* INTENTAR MODO ALTERNATIVO */
+
+    player.classList.add("modo-pantalla");
+
+    document.body.style.overflow = "hidden";
+
+    botonPantalla.textContent = "Salir de pantalla completa";
 
   }
+
 }
 
-/* LIBERAR ORIENTACION AL SALIR */
+/* ==================================
+   SALIR DE PANTALLA COMPLETA
+================================== */
 
-function salirPantallaCompleta() {
+async function salirPantallaCompleta() {
+
+  try {
+
+    if (document.fullscreenElement) {
+
+      await document.exitFullscreen();
+
+    } else if (document.webkitFullscreenElement) {
+
+      document.webkitExitFullscreen();
+
+    }
+
+  } catch (error) {
+
+    console.log("No se pudo salir del modo nativo.");
+
+  }
+
+  player.classList.remove("modo-pantalla");
+
+  document.body.style.overflow = "";
+
+  botonPantalla.textContent = "Ver en pantalla completa";
 
   if (
-    !document.fullscreenElement &&
     screen.orientation &&
     screen.orientation.unlock
   ) {
+
     try {
       screen.orientation.unlock();
     } catch (error) {
-      console.log("No se pudo liberar la orientación.");
+      console.log("Orientación no disponible.");
     }
+
   }
 
 }
 
-document.addEventListener(
-  "fullscreenchange",
-  salirPantallaCompleta
-);
+/* ==================================
+   ACTUALIZAR BOTON AL CAMBIAR MODO
+================================== */
 
-document.addEventListener(
-  "webkitfullscreenchange",
-  salirPantallaCompleta
-);
+function actualizarBotonPantalla() {
 
-/* INICIO Y ACTUALIZACION AUTOMATICA */
+  const activa =
+    document.fullscreenElement ||
+    document.webkitFullscreenElement ||
+    player.classList.contains("modo-pantalla");
+
+  botonPantalla.textContent = activa
+    ? "Salir de pantalla completa"
+    : "Ver en pantalla completa";
+
+}
+
+document.addEventListener("fullscreenchange", actualizarBotonPantalla);
+document.addEventListener("webkitfullscreenchange", actualizarBotonPantalla);
+
+/* BOTON */
+
+botonPantalla.addEventListener("click", pantallaCompleta);
+
+/* SALIR DEL MODO ALTERNATIVO CON ESCAPE */
+
+document.addEventListener("keydown", function(event) {
+
+  if (
+    event.key === "Escape" &&
+    player.classList.contains("modo-pantalla")
+  ) {
+
+    player.classList.remove("modo-pantalla");
+
+    document.body.style.overflow = "";
+
+    botonPantalla.textContent = "Ver en pantalla completa";
+
+  }
+
+});
+
+/* ==================================
+   INICIO Y ACTUALIZACION AUTOMATICA
+================================== */
 
 cargarTransmision();
 
