@@ -70,7 +70,7 @@ h1 {
   line-height: 1.2;
 }
 
-/* INDICADOR EN VIVO FUERA DEL VIDEO */
+/* INDICADOR EN VIVO */
 
 .encabezado-transmision {
   display: flex;
@@ -169,20 +169,35 @@ footer {
   font-size: 20px;
 }
 
-/* PANTALLA COMPLETA */
+/* PANTALLA COMPLETA: COMPUTADORA Y MOVILES */
 
-.player:fullscreen {
-  width: 100%;
-  height: 100%;
+.player:fullscreen,
+.player:-webkit-full-screen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
   aspect-ratio: auto;
+  margin: 0;
+  padding: 0;
   border: 0;
   border-radius: 0;
   background: #000;
+  overflow: hidden;
+  box-shadow: none;
+  z-index: 999999;
 }
 
-.player:fullscreen iframe {
+.player:fullscreen iframe,
+.player:-webkit-full-screen iframe {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  border: 0;
 }
 
 /* MOVILES */
@@ -249,7 +264,7 @@ footer {
 
   <h1>Radio Alfa y Omega Nicaragua TV</h1>
 
-  <!-- INDICADOR EN VIVO FUERA DEL REPRODUCTOR -->
+  <!-- INDICADOR EN VIVO -->
 
   <div class="encabezado-transmision">
     <div class="etiqueta-vivo">
@@ -265,7 +280,7 @@ footer {
     <iframe
       id="reproductor"
       title="Radio Alfa y Omega Nicaragua TV"
-      allow="autoplay; encrypted-media; picture-in-picture; web-share"
+      allow="autoplay; encrypted-media; picture-in-picture; web-share; fullscreen"
       allowfullscreen
       hidden>
     </iframe>
@@ -370,17 +385,81 @@ async function cargarTransmision() {
 
 /* PANTALLA COMPLETA */
 
-function pantallaCompleta() {
+async function pantallaCompleta() {
 
   const player = document.getElementById("contenedorPlayer");
 
-  if (player.requestFullscreen) {
-    player.requestFullscreen();
-  } else if (player.webkitRequestFullscreen) {
-    player.webkitRequestFullscreen();
+  try {
+
+    if (player.requestFullscreen) {
+
+      try {
+        await player.requestFullscreen({
+          navigationUI: "hide"
+        });
+      } catch (error) {
+        await player.requestFullscreen();
+      }
+
+    } else if (player.webkitRequestFullscreen) {
+
+      player.webkitRequestFullscreen();
+
+    } else {
+
+      alert("Tu navegador no permite esta función de pantalla completa.");
+
+      return;
+    }
+
+    /* INTENTAR ORIENTACION HORIZONTAL EN MOVILES COMPATIBLES */
+
+    if (
+      window.matchMedia("(max-width: 900px)").matches &&
+      screen.orientation &&
+      screen.orientation.lock
+    ) {
+      try {
+        await screen.orientation.lock("landscape");
+      } catch (error) {
+        console.log("La orientación automática no está disponible.");
+      }
+    }
+
+  } catch (error) {
+
+    console.log("No se pudo activar pantalla completa:", error);
+
+  }
+}
+
+/* LIBERAR ORIENTACION AL SALIR */
+
+function salirPantallaCompleta() {
+
+  if (
+    !document.fullscreenElement &&
+    screen.orientation &&
+    screen.orientation.unlock
+  ) {
+    try {
+      screen.orientation.unlock();
+    } catch (error) {
+      console.log("No se pudo liberar la orientación.");
+    }
   }
 
 }
+
+document.addEventListener(
+  "fullscreenchange",
+  salirPantallaCompleta
+);
+
+document.addEventListener(
+  "webkitfullscreenchange",
+  salirPantallaCompleta
+);
 
 /* INICIO Y ACTUALIZACION AUTOMATICA */
 
