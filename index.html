@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -16,13 +15,9 @@
   --blanco: #ffffff;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-[hidden] {
-  display: none !important;
-}
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -39,8 +34,6 @@ main {
   max-width: 1000px;
   margin: auto;
 }
-
-/* PORTADA */
 
 .portada {
   width: 100%;
@@ -59,16 +52,12 @@ main {
   object-fit: cover;
 }
 
-/* TITULO */
-
 h1 {
   margin: 12px 0 25px;
   font-size: clamp(24px, 4vw, 36px);
   font-weight: 800;
   line-height: 1.2;
 }
-
-/* INDICADOR EN VIVO */
 
 .encabezado-transmision {
   display: flex;
@@ -104,8 +93,6 @@ h1 {
   50% { opacity: .25; }
 }
 
-/* REPRODUCTOR */
-
 .player {
   position: relative;
   width: 100%;
@@ -138,12 +125,6 @@ h1 {
   text-align: center;
 }
 
-.mensaje-player[hidden] {
-  display: none !important;
-}
-
-/* BOTON PANTALLA COMPLETA */
-
 .boton-pantalla {
   display: block;
   width: 100%;
@@ -164,47 +145,16 @@ h1 {
   transform: translateY(-2px);
 }
 
-/* PIE */
-
 footer {
   padding: 25px 10px 15px;
   color: #b9c4dc;
   font-size: 18px;
 }
 
-/* PANTALLA COMPLETA NATIVA */
+/* PANTALLA COMPLETA */
 
 .player:fullscreen,
-.player:-webkit-full-screen {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
-  max-width: none;
-  max-height: none;
-  aspect-ratio: auto;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: #000;
-  overflow: hidden;
-  box-shadow: none;
-  z-index: 999999;
-}
-
-.player:fullscreen iframe,
-.player:-webkit-full-screen iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-/* PANTALLA ALTERNATIVA */
-
+.player:-webkit-full-screen,
 .player.modo-pantalla {
   position: fixed;
   inset: 0;
@@ -224,19 +174,98 @@ footer {
   z-index: 999999;
 }
 
+.player:fullscreen iframe,
+.player:-webkit-full-screen iframe,
 .player.modo-pantalla iframe {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  border: 0;
 }
 
-/* MOVILES */
+/* DESCARGA DE APLICACION */
+
+.seccion-descarga {
+  width: 100%;
+  margin: 35px auto 10px;
+  padding: 35px 22px;
+  border: 2px solid rgba(255,201,74,.8);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #142747, #091329 75%);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+.icono-descarga {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.titulo-descarga {
+  color: var(--dorado);
+  font-size: clamp(23px, 4vw, 32px);
+  font-weight: 900;
+  line-height: 1.25;
+  margin: 0 0 15px;
+}
+
+.texto-descarga {
+  color: #e0e7f5;
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 650px;
+  margin: 0 auto 24px;
+}
+
+.boton-descarga {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 520px;
+  padding: 19px 16px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ffdc75, #ffc12b);
+  color: #091329;
+  font-size: 19px;
+  font-weight: 900;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(255,201,74,.22);
+  transition: transform .2s, filter .2s;
+}
+
+.boton-descarga:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+}
+
+.dispositivos {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 23px;
+  color: #d6dfef;
+  font-size: 14px;
+}
+
+.dispositivos span {
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.08);
+}
+
+.pie-descarga {
+  margin-top: 24px;
+  color: #b9c4dc;
+  font-size: 14px;
+  line-height: 1.5;
+}
 
 @media (max-width: 600px) {
-  body {
-    padding: 12px;
-  }
+  body { padding: 12px; }
 
   .portada {
     border-radius: 18px;
@@ -248,22 +277,28 @@ footer {
     font-size: 25px;
   }
 
-  .player {
-    border-radius: 20px;
-  }
+  .player { border-radius: 20px; }
 
-  .mensaje-player {
-    font-size: 15px;
-  }
+  .mensaje-player { font-size: 15px; }
 
   .boton-pantalla {
     font-size: 19px;
     padding: 20px 10px;
   }
 
-  footer {
-    font-size: 16px;
+  footer { font-size: 16px; }
+
+  .seccion-descarga {
+    padding: 28px 16px;
+    margin-top: 28px;
+    border-radius: 20px;
   }
+
+  .texto-descarga { font-size: 15px; }
+
+  .boton-descarga { font-size: 17px; }
+
+  .dispositivos { gap: 8px; }
 }
 </style>
 </head>
@@ -310,7 +345,7 @@ footer {
 
   </section>
 
-  <!-- BOTON PANTALLA COMPLETA -->
+  <!-- PANTALLA COMPLETA -->
 
   <button
     class="boton-pantalla"
@@ -319,9 +354,54 @@ footer {
     Ver en pantalla completa
   </button>
 
+  <!-- MENSAJE -->
+
   <footer>
     Bienvenidos, que Dios les bendiga
   </footer>
+
+  <!-- DESCARGAR APLICACION PARA TODOS LOS DISPOSITIVOS -->
+
+  <section class="seccion-descarga" id="descargar-aplicacion">
+
+    <div class="icono-descarga">📲</div>
+
+    <h2 class="titulo-descarga">
+      DESCARGAR APLICACIÓN
+      <br>
+      PARA TODOS LOS DISPOSITIVOS
+    </h2>
+
+    <p class="texto-descarga">
+      Lleva Radio Alfa y Omega Nicaragua contigo.
+      Disfruta nuestra programación y transmisiones
+      desde tu teléfono, tablet o computadora.
+    </p>
+
+    <a
+      class="boton-descarga"
+      href="https://alfayomegafmnicaragua-web.github.io/Radio-Alfa-y-Omega-App-IOS/#radio"
+      target="_blank"
+      rel="noopener noreferrer">
+
+      <span>⬇</span>
+      DESCARGAR APLICACIÓN
+
+    </a>
+
+    <div class="dispositivos">
+      <span>📱 Android</span>
+      <span>🍎 iPhone</span>
+      <span>📲 Tablets</span>
+      <span>💻 Computadoras</span>
+    </div>
+
+    <div class="pie-descarga">
+      Radio Alfa y Omega Nicaragua<br>
+      Una señal que te acompaña donde estés.
+    </div>
+
+  </section>
 
 </main>
 
@@ -406,8 +486,6 @@ async function cargarTransmision() {
 
     const enlace = datos.facebook.trim();
 
-    /* SIN TRANSMISION */
-
     if (!enlace) {
 
       video.removeAttribute("src");
@@ -421,15 +499,11 @@ async function cargarTransmision() {
       return;
     }
 
-    /* VALIDAR ENLACE */
-
     const enlaceValido = validarEnlaceFacebook(enlace);
 
     if (!enlaceValido) {
       throw new Error("El enlace recibido no es válido.");
     }
-
-    /* EVITAR RECARGAR EL MISMO ENLACE */
 
     if (enlaceValido === ultimoEnlace) {
       return;
@@ -449,8 +523,6 @@ async function cargarTransmision() {
     ultimoEnlace = enlaceValido;
 
     video.src = reproductorFacebook;
-
-    /* CONTROL DE CARGA */
 
     temporizadorConexion = setTimeout(function() {
 
@@ -524,8 +596,6 @@ async function pantallaCompleta() {
     }
 
     actualizarBotonPantalla();
-
-    /* ORIENTACION HORIZONTAL EN MOVILES */
 
     if (
       window.matchMedia("(max-width: 900px)").matches &&
@@ -641,4 +711,3 @@ setInterval(cargarTransmision, 15000);
 
 </body>
 </html>
-
